@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Heart, Edit, Trash2, Send, X, MoreHorizontal } from "lucide-react";
 
 function Post({ post, currentUser, onPostUpdate, onPostDelete }) {
   const [isLiked, setIsLiked] = useState(
@@ -93,31 +95,57 @@ function Post({ post, currentUser, onPostUpdate, onPostDelete }) {
   const isAuthor = currentUser && post.author._id === currentUser._id;
 
   return (
-    <div className="post">
+    <motion.div 
+      className="post"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      whileHover={{ scale: 1.02 }}
+    >
       <div className="post-header">
         <div>
-          <Link to={`/profile/${post.author.username}`} className="post-author">
-            @{post.author.username}
-          </Link>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Link to={`/profile/${post.author.username}`} className="post-author">
+              <MoreHorizontal className="inline-block w-4 h-4 mr-1" />
+              @{post.author.username}
+            </Link>
+          </motion.div>
           <div className="post-date">{formatDate(post.createdAt)}</div>
         </div>
         {isAuthor && (
           <div style={{ display: "flex", gap: "0.5rem" }}>
-            <button
+            <motion.button
               onClick={() => setIsEditing(!isEditing)}
               className="btn btn-secondary btn-small"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
+              <Edit className="inline-block w-4 h-4 mr-1" />
               Edit
-            </button>
-            <button onClick={handleDelete} className="btn btn-danger btn-small">
+            </motion.button>
+            <motion.button
+              onClick={handleDelete}
+              className="btn btn-danger btn-small"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Trash2 className="inline-block w-4 h-4 mr-1" />
               Delete
-            </button>
+            </motion.button>
           </div>
         )}
       </div>
 
       {isEditing ? (
-        <form onSubmit={handleEdit}>
+        <motion.form 
+          onSubmit={handleEdit}
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          transition={{ duration: 0.3 }}
+        >
           <div className="form-group">
             <textarea
               className="form-textarea"
@@ -125,44 +153,77 @@ function Post({ post, currentUser, onPostUpdate, onPostDelete }) {
               onChange={(e) => setEditContent(e.target.value)}
               maxLength={280}
               disabled={loading}
+              placeholder="What's on your mind?..."
             />
             <div
               style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}
             >
-              <button
+              <motion.button
                 type="submit"
                 className="btn btn-primary btn-small"
                 disabled={loading}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                {loading ? "Saving..." : "Save"}
-              </button>
-              <button
+                {loading ? (
+                  "Saving..."
+                ) : (
+                  <>
+                    <Send className="inline-block w-4 h-4 mr-1" />
+                    Save
+                  </>
+                )}
+              </motion.button>
+              <motion.button
                 type="button"
                 onClick={() => {
                   setIsEditing(false);
                   setEditContent(post.content);
                 }}
                 className="btn btn-secondary btn-small"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
+                <X className="inline-block w-4 h-4 mr-1" />
                 Cancel
-              </button>
+              </motion.button>
             </div>
           </div>
-        </form>
+        </motion.form>
       ) : (
-        <div className="post-content">{post.content}</div>
+        <motion.div 
+          className="post-content"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.3 }}
+        >
+          {post.content}
+        </motion.div>
       )}
 
       <div className="post-actions">
-        <button
+        <motion.button
           onClick={handleLike}
           className={`like-btn ${isLiked ? "liked" : ""}`}
           disabled={!currentUser}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          animate={isLiked ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+          transition={{ duration: 0.3 }}
         >
-          {isLiked ? "❤️" : "🤍"} {likesCount}
-        </button>
+          <motion.div
+            animate={isLiked ? { rotate: [0, 10, -10, 0] } : { rotate: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Heart 
+              className={`inline-block w-5 h-5 mr-1 ${isLiked ? 'fill-current' : ''}`}
+              fill={isLiked ? 'currentColor' : 'none'}
+            />
+          </motion.div>
+          {likesCount}
+        </motion.button>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

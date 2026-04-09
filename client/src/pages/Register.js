@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Heart, Mail, Lock, User, UserPlus, Sparkles } from "lucide-react";
 
 function Register({ setUser }) {
   const [formData, setFormData] = useState({
@@ -74,15 +76,59 @@ function Register({ setUser }) {
 
   return (
     <div className="auth-container">
-      <div className="auth-card">
-        <h2 className="auth-title">Join MicroBlog</h2>
+      <motion.div 
+        className="auth-card"
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="text-center mb-8"
+        >
+          <motion.div
+            animate={{ rotate: [0, 15, -15, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            className="inline-block mb-4"
+          >
+            <Sparkles className="w-12 h-12 text-purple-500" />
+          </motion.div>
+          <h2 className="auth-title text-3xl font-bold bg-gradient-to-r from-purple-500 to-pink-600 bg-clip-text text-transparent">
+            Join InstaBlog
+          </h2>
+          <p className="text-gray-600 mt-2">Start sharing your story today â¨</p>
+        </motion.div>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && (
+          <motion.div 
+            className="error-message"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {error}
+          </motion.div>
+        )}
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label">Username</label>
-            <input
+        <motion.form 
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+        >
+          <motion.div 
+            className="form-group"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5, duration: 0.4 }}
+          >
+            <label className="form-label flex items-center gap-2">
+              <User className="w-4 h-4" />
+              Username
+            </label>
+            <motion.input
               type="text"
               name="username"
               className="form-input"
@@ -92,12 +138,23 @@ function Register({ setUser }) {
               minLength={3}
               maxLength={20}
               disabled={loading}
+              placeholder="Choose a username..."
+              whileFocus={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
-            <label className="form-label">Email</label>
-            <input
+          <motion.div 
+            className="form-group"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.6, duration: 0.4 }}
+          >
+            <label className="form-label flex items-center gap-2">
+              <Mail className="w-4 h-4" />
+              Email
+            </label>
+            <motion.input
               type="email"
               name="email"
               className="form-input"
@@ -105,12 +162,23 @@ function Register({ setUser }) {
               onChange={handleChange}
               required
               disabled={loading}
+              placeholder="Enter your email..."
+              whileFocus={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
-            <label className="form-label">Password</label>
-            <input
+          <motion.div 
+            className="form-group"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.7, duration: 0.4 }}
+          >
+            <label className="form-label flex items-center gap-2">
+              <Lock className="w-4 h-4" />
+              Password
+            </label>
+            <motion.input
               type="password"
               name="password"
               className="form-input"
@@ -119,12 +187,23 @@ function Register({ setUser }) {
               required
               minLength={6}
               disabled={loading}
+              placeholder="Create a password..."
+              whileFocus={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
-            <label className="form-label">Confirm Password</label>
-            <input
+          <motion.div 
+            className="form-group"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.8, duration: 0.4 }}
+          >
+            <label className="form-label flex items-center gap-2">
+              <Lock className="w-4 h-4" />
+              Confirm Password
+            </label>
+            <motion.input
               type="password"
               name="confirmPassword"
               className="form-input"
@@ -132,23 +211,55 @@ function Register({ setUser }) {
               onChange={handleChange}
               required
               disabled={loading}
+              placeholder="Confirm your password..."
+              whileFocus={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
             />
-          </div>
+          </motion.div>
 
-          <button
+          <motion.button
             type="submit"
             className="btn btn-primary"
             style={{ width: "100%" }}
             disabled={loading}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.4 }}
           >
-            {loading ? "Creating Account..." : "Register"}
-          </button>
-        </form>
+            {loading ? (
+              <>
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                  className="inline-block mr-2"
+                >
+                  <UserPlus className="w-5 h-5" />
+                </motion.div>
+                Creating Account...
+              </>
+            ) : (
+              <>
+                <UserPlus className="w-5 h-5 mr-2 inline-block" />
+                Register
+              </>
+            )}
+          </motion.button>
+        </motion.form>
 
-        <div className="auth-link">
-          Already have an account? <Link to="/login">Login here</Link>
-        </div>
-      </div>
+        <motion.div 
+          className="auth-link"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.0, duration: 0.4 }}
+        >
+          Already have an account?{" "}
+          <Link to="/login" className="text-purple-500 hover:text-pink-600 transition-colors font-semibold">
+            Login here
+          </Link>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
